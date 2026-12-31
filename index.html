@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نور: الأذكار</title>
+<meta name="claude:search" content="تطبيق أذكار بالعربية: أبواب للأذكار والأدعية مع عداد وبحث ومفضلة، ومواقيت الصلاة لمدن جزائرية ومسبحة، بألوان خضراء وذهبية. An Arabic adhkar app with counters, search, favorites, prayer times and tasbih.">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#edf2ec;--page:#fffdf5;--ink:#132520;--soft:#5c6e67;--teal:#0e4a43;--on:#f6efd9;--gold:#a87f2c;--line:#d9d3bc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081a18;--page:#0f2623;--ink:#ece5cf;--soft:#9bb0a8;--teal:#16463f;--on:#f6efd9;--gold:#d3ab55;--line:#27433d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#081a18;--page:#0f2623;--ink:#ece5cf;--soft:#9bb0a8;--teal:#16463f;--on:#f6efd9;--gold:#d3ab55;--line:#27433d;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;line-height:1.6}
+main{max-width:620px;margin:auto;padding:14px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+header{background:var(--teal);color:var(--on);border-radius:120px 120px 14px 14px;text-align:center;padding:30px 16px 18px;border:3px double var(--gold)}
+h1{font-family:"Reem Kufi",sans-serif;font-size:3rem;line-height:1.2}
+#resume{margin-top:10px;background:none;border:1px solid var(--gold);color:var(--on);border-radius:20px;padding:6px 18px}
+input{width:100%;margin:14px 0 8px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--page)}
+.row{display:flex;gap:12px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 2px;text-align:start}
+.star{width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:.8rem;background:var(--gold);color:var(--page);clip-path:polygon(50% 0,65% 15%,85% 15%,85% 35%,100% 50%,85% 65%,85% 85%,65% 85%,50% 100%,35% 85%,15% 85%,15% 65%,0 50%,15% 35%,15% 15%,35% 15%)}
+.name{font-family:"Reem Kufi",sans-serif;font-size:1.2rem;flex:1}
+.count{color:var(--soft);font-size:.85rem}
+.bar{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px}
+.bar button{background:var(--page);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.sheet{background:var(--page);border:4px double var(--gold);border-radius:8px;padding:14px}
+.banner{background:var(--teal);color:var(--on);text-align:center;font-family:"Reem Kufi",sans-serif;font-size:1.5rem;padding:8px;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%)}
+.quran{font-family:"Amiri Quran",Amiri,serif;font-size:var(--fs,1.8rem);line-height:2.5;text-align:center;margin-top:12px}
+.num{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:50%;width:1.5em;height:1.5em;line-height:1.5em;font:0.55em/2.6 Tajawal,sans-serif;vertical-align:middle;margin:0 6px}
+.note{color:var(--soft);text-align:center;padding:24px 8px}
+.card{width:140px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--page);border:3px double var(--gold);border-radius:18px;font-family:"Reem Kufi",sans-serif;font-size:1.3rem}
+.card .star{width:64px;height:64px}
+.nav{margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .card{width:100%}
+select{width:100%;margin-top:12px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--page);color:var(--ink);font:inherit}
+.time{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid var(--line);font-size:1.15rem}
+.time.on{background:var(--teal);color:var(--on);border-radius:10px}
+.dk{display:block;width:100%;background:var(--page);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;font-size:1.2rem;line-height:2}
+.dk small{display:block;color:var(--gold)}
+#count{display:block;width:220px;height:220px;margin:30px auto;border-radius:50%;border:8px double var(--gold);background:var(--teal);color:var(--on);font-size:4rem}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input{-webkit-user-select:text;user-select:text}
+button{touch-action:manipulation;transition:transform .12s,opacity .12s}
+button:active:not(:disabled){transform:scale(.96);opacity:.8}
+section{animation:in .22s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){section{animation:none}button{transition:none}}
+main{padding-bottom:90px}
+#tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--teal);border-top:2px solid var(--gold);padding-bottom:env(safe-area-inset-bottom,0px)}
+#tabs button{flex:1;background:none;border:0;color:var(--on);padding:8px 0;opacity:.65;font-size:.85rem}
+#tabs button span{display:block;font-size:1.4rem;line-height:1.3}
+#tabs button[aria-current="page"]{opacity:1;font-weight:500}
+.set{background:var(--page);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.set div{display:flex;gap:8px;margin-top:8px}
+.set button{flex:1;background:none;border:1px solid var(--line);border-radius:10px;padding:8px}
+.set button[aria-pressed="true"]{background:var(--teal);color:var(--on);border-color:var(--gold)}
+button:disabled{opacity:.4;cursor:default}
+
+.item{position:relative}.item .dk{padding-bottom:38px}.sv{position:absolute;bottom:6px;inset-inline-start:8px;background:none;border:0;color:var(--gold);font-size:1.3rem;padding:2px 8px}.dk{font-size:var(--fs,1.2rem)}
+#cats{display:grid!important;grid-template-columns:1fr 1fr}
+.big{font-size:4rem;text-align:center;color:var(--gold)}
+#dial{width:220px;height:220px;margin:auto;border:6px double var(--gold);border-radius:50%;display:grid;place-items:center}
+#dial span{font-size:6rem;color:var(--gold);transition:transform .2s}
+.sh{position:absolute;bottom:8px;inset-inline-end:10px;background:none;border:0;color:var(--soft);font-size:.85rem}
+#toast{position:fixed;bottom:90px;left:16px;right:16px;background:var(--teal);color:var(--on);border-radius:12px;padding:10px;text-align:center}
+#hq~.grid .card{height:120px}
+
+.back{background:var(--page);border:1px solid var(--line);border-radius:10px;padding:6px 14px;margin-bottom:10px}
+textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px;-webkit-user-select:text;user-select:text}
+
+#hij{white-space:pre-line}
+#nx{background:var(--teal);color:var(--on);border-color:var(--gold);margin-bottom:0}
+.im{position:absolute;bottom:8px;inset-inline-end:80px;background:none;border:0;color:var(--soft);font-size:.85rem}
+.ov{position:fixed;inset:0;background:#000d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:20;padding:16px}
+.ov img{max-width:100%;max-height:75%;-webkit-touch-callout:default}
+.ov button{background:#fff;color:#000;border:0;border-radius:8px;padding:8px 20px}
+
+#onb{position:fixed;inset:0;background:#000a;z-index:30;display:grid;place-items:center;padding:16px}
+.onb{background:var(--page);border:3px double var(--gold);border-radius:18px;padding:16px;width:100%;max-width:400px;max-height:90vh;overflow:auto;text-align:center}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);text-align:start}
+.sw input{appearance:none;-webkit-appearance:none;width:46px;height:26px;flex:none;margin:0;padding:0;border:0;border-radius:13px;background:radial-gradient(circle at 13px 13px,#fff 10px,transparent 11px),#8a958f}
+.sw input:checked{background:radial-gradient(circle at 33px 13px,#fff 10px,transparent 11px),#1d8a5c}
+.sw select{width:auto;margin:0;padding:4px 8px}
+#o-ok,#o-no{width:100%;margin-top:10px;border-radius:10px;padding:10px;border:1px solid var(--gold);background:var(--teal);color:var(--on)}
+#o-no{background:none;color:var(--soft);border-color:var(--line)}
+
+.cat{grid-column:1/-1;font:700 1.15rem "Reem Kufi",sans-serif;color:var(--gold);margin-top:6px;border-bottom:1px solid var(--line)}
+.grid .star{background:var(--teal);color:var(--on);clip-path:none;border-radius:20px;border:2px solid var(--gold)}
+.star svg{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[data-go="tasbih"] svg{stroke-width:3}
+.grp{background:var(--page);border:1px solid var(--line);border-radius:14px;margin-top:12px;padding:0 10px}
+.grp summary{padding:14px 4px;font-weight:500;font-size:1.1rem;cursor:pointer}
+.grp[open]{padding-bottom:10px}
+</style>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0e4a43">
+</head>
+<body>
+<main>
+<section id="home"><header><h1>نور</h1><p>تطبيق الأذكار المميز</p><p id="hij"></p></header>
+<input id="hq" type="search" placeholder="ابحث" aria-label="ابحث"><div id="found"></div>
+<button id="nx" class="dk" data-go="athan"></button><div id="daily"></div>
+<div class="grid"><button class="card" data-go="adhkar"><span class="star">✦</span>الأذكار</button><button class="card" data-go="athan"><span class="star">☾</span>الأذان</button><button class="card" data-go="tasbih"><span class="star">◉</span>المسبحة</button><button class="card" data-go="names"><span class="star">۞</span>أسماء الله الحسنى</button><button class="card" data-go="qibla"><span class="star">➤</span>القبلة</button><button class="card" data-go="track"><span class="star">✓</span>صلواتي</button><button class="card" data-go="qada"><span class="star">☼</span>قضاء الصيام</button><button class="card" data-go="zakat"><span class="star">﷼</span>حاسبة الزكاة</button><button class="card" data-go="nawawi"><span class="star">✦</span>الأربعين النووية</button><button class="card" data-go="kahf"><span class="star"></span>سورة الكهف</button><button class="card" data-go="imsak"><span class="star">☾</span>إمساكية رمضان</button></div></section>
+<section id="adhkar" hidden><div class="banner">الأذكار</div><div class="set"><div id="cats"></div></div><div id="dhikr"></div></section>
+<section id="athan" hidden><div class="banner">مواقيت الصلاة</div><select id="city" aria-label="المدينة"></select><div class="set"><div><button id="gps">حدد موقعي بالـ GPS</button></div><p id="gps-msg" role="status"></p></div><p id="next-p" class="note"></p><div id="times"></div><p class="note">مواقيت محسوبة وتقريبية، قارنها بالرزنامة الرسمية أو أذان المسجد.</p>
+<div class="set">منبه الأذان (يخدم والهاتف مسكر)<div><button id="bg"></button></div>صوت الأذان<div id="voices" style="flex-wrap:wrap"></div><div><button id="hush">أوقف الصوت</button></div><div><button id="qiyam"></button></div>تكبير قبل الأذان بـ (دقيقة)<div id="pre"><button data-m="0">0</button><button data-m="1">1</button><button data-m="2">2</button><button data-m="3">3</button><button data-m="4">4</button><button data-m="5">5</button></div><div><button id="try">جرّب صوت التكبير</button></div><p id="bg-msg" role="status">0 يعني بلا تنبيه قبل الأذان. افتح التطبيق مرة في الشهر على الأقل.</p></div>
+</section>
+<section id="tasbih" hidden><div class="banner">المسبحة</div><button id="count" aria-label="سبّح"></button><div class="set">الهدف<div id="goal"><button data-g="0">بلا</button><button data-g="33">33</button><button data-g="100">100</button></div></div><div class="set"><div><button id="zero">صفّر العداد</button></div></div></section>
+<section id="names" hidden><div class="banner">أسماء الله الحسنى</div><div id="nm" class="grid" style="margin-top:12px"></div></section>
+<section id="qibla" hidden><div class="banner">القبلة</div><p class="note" id="qt"></p><div id="dial"><span>⬆</span></div><div class="set"><div><button id="compass">شغّل البوصلة</button></div><p id="qm" role="status">بعيد الهاتف على الحديد والمغناطيس وحطو مسطح.</p></div></section>
+<section id="track" hidden><div class="banner">صلواتي</div><div class="set">اليوم<div id="pr" style="flex-wrap:wrap"></div></div><div id="week"></div></section>
+<section id="qada" hidden><div class="banner">قضاء الصيام</div><p class="note">الأيام الباقية عليك</p><p id="qn" class="big"></p><div class="set"><div><button id="qp">زيد يوم</button><button id="qm1">صمت يوم</button></div></div></section>
+<section id="zakat" hidden><div class="banner">حاسبة الزكاة</div><input id="money" type="number" inputmode="decimal" min="0" placeholder="المال اللي حال عليه الحول (دج)"><input id="gold" type="number" inputmode="decimal" min="0" placeholder="سعر غرام الذهب اليوم (دج)"><p id="zr" class="set" role="status"></p><p class="note">النصاب 85 غرام ذهب، والزكاة 2.5%. للديون والسلع والحالات الخاصة اسأل إمام.</p></section>
+<section id="nawawi" hidden><div class="banner">الأربعون النووية</div><div id="hd"></div></section>
+<section id="imsak" hidden><div class="banner">إمساكية رمضان</div><p class="note">تقديرية حسب المكان المختار في الأذان. بداية رمضان بالرؤية.</p><div id="ims"></div></section>
+<section id="kahf" hidden><div class="banner">سورة الكهف يوم الجمعة</div><div class="set">احمل مصحفك وابدأ في قراءة سورة الكهف.</div>
+<div class="set">«من قرأ سورة الكهف يوم الجمعة أضاء له من النور ما بين الجمعتين»<br><small>رواه الحاكم والبيهقي، وصححه الألباني</small></div>
+<div class="set">«من حفظ عشر آيات من أول سورة الكهف عُصم من الدجال»<br><small>رواه مسلم</small></div>
+<div class="set">من دعاء أصحاب الكهف:<p>﴿رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا﴾</p><small>الكهف 10</small></div>
+<div class="set">وأكثر يوم الجمعة من الصلاة على النبي صلى الله عليه وسلم.<br><small>رواه أبو داود</small></div></section>
+<section id="favs" hidden><div class="banner">المفضلة</div><div id="favlist"></div></section>
+<section id="settings" hidden><div class="banner">الإعدادات</div>
+<div class="set">لون التطبيق<div id="themes"><button data-t="0">تلقائي</button><button data-t="1">نهاري</button><button data-t="2">ليلي</button></div></div>
+<div class="set">حجم خط الأذكار<div><button id="sm">أصغر</button><button id="lg">أكبر</button></div></div>
+<div class="set">شكل الأرقام<div id="digits"><button data-d="0">١ ٢ ٣</button><button data-d="1" dir="ltr">1 2 3</button></div></div>
+<div class="set">تعديل التاريخ الهجري<div><button id="hm">− يوم</button><button id="hp">+ يوم</button></div></div>
+<div class="set">لون التطبيق الأساسي<div id="accent"><button data-a="0">أخضر</button><button data-a="1">أزرق</button><button data-a="2">بني</button></div></div>
+<div class="set">تذكير أذكار الصباح والمساء (تطبيق الأندرويد)<div><button id="rem"></button></div></div>
+<div class="set">التنبيهات<div><button id="again">إعداد التنبيهات</button></div></div>
+<div class="set">اهتزاز المسبحة<div><button id="vib"></button></div></div>
+<div class="set">نسخة احتياطية (بلا ملفات الصوت)<textarea id="bk" rows="3" aria-label="النسخة الاحتياطية" placeholder="ألصق هنا النسخة للاسترجاع"></textarea><div><button id="exp">انسخ بياناتي</button><button id="imp">استرجع</button></div></div>
+<div class="set">الإصدار: 2.1.0</div></section>
+</main>
+<p id="toast" role="status" hidden></p>
+<div id="onb" role="dialog" aria-modal="true" aria-label="إعداد التنبيهات" hidden><div class="onb"><h2>مرحباً بك في نور</h2><p>اختار التنبيهات اللي تحبها، وتقدر تبدلها من الإعدادات.</p><select id="o-city" aria-label="الولاية"></select><label class="sw"><span>أذكار الصباح والمساء</span><input type="checkbox" role="switch" id="o-rem"></label><label class="sw"><span>أذان الفجر</span><input type="checkbox" role="switch" id="o-p0"></label><label class="sw"><span>أذان الظهر</span><input type="checkbox" role="switch" id="o-p2"></label><label class="sw"><span>أذان العصر</span><input type="checkbox" role="switch" id="o-p3"></label><label class="sw"><span>أذان المغرب</span><input type="checkbox" role="switch" id="o-p4"></label><label class="sw"><span>أذان العشاء</span><input type="checkbox" role="switch" id="o-p5"></label><label class="sw"><span>قيام الليل (قبل الفجر بنصف ساعة)</span><input type="checkbox" role="switch" id="o-qi"></label><label class="sw"><span>تكبير قبل الأذان</span><select id="o-pre"><option value="0">بلا</option><option value="1">1 د</option><option value="2">2 د</option><option value="3">3 د</option><option value="4">4 د</option><option value="5">5 د</option></select></label><button id="o-ok">حفظ وتفعيل</button><button id="o-no">من بعد</button></div></div>
+<nav id="tabs"><button data-s="home" aria-current="page"><span aria-hidden="true">⌂</span>الرئيسية</button><button data-s="favs"><span aria-hidden="true">★</span>المفضلة</button><button data-s="settings"><span aria-hidden="true">⚙︎</span>الإعدادات</button></nav>
+<script>
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return +localStorage.getItem(k)||d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const ar=n=>n.toLocaleString("ar-EG");
+const D={"الصباح": ["اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور|1|الترمذي", "سبحان الله وبحمده عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته|3|مسلم", "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ|1|البقرة 255", "قل هو الله أحد، الله الصمد، لم يلد ولم يولد، ولم يكن له كفوا أحد|3|أبو داود والترمذي", "قل أعوذ برب الفلق، من شر ما خلق، ومن شر غاسق إذا وقب، ومن شر النفاثات في العقد، ومن شر حاسد إذا حسد|3|أبو داود والترمذي", "قل أعوذ برب الناس، ملك الناس، إله الناس، من شر الوسواس الخناس، الذي يوسوس في صدور الناس، من الجنة والناس|3|أبو داود والترمذي", "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت|1|البخاري", "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم|3|أبو داود والترمذي", "رضيت بالله ربا، وبالإسلام دينا، وبمحمد صلى الله عليه وسلم نبيا|3|أبو داود", "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين|1|الحاكم", "اللهم إني أسألك العفو والعافية في الدنيا والآخرة|1|أبو داود", "اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت|3|أبو داود", "حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم|7|أبو داود", "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير|100|البخاري ومسلم", "سبحان الله وبحمده|100|مسلم"], "المساء": ["اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير|1|الترمذي", "أعوذ بكلمات الله التامات من شر ما خلق|3|مسلم", "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ|1|البقرة 255", "قل هو الله أحد، الله الصمد، لم يلد ولم يولد، ولم يكن له كفوا أحد|3|أبو داود والترمذي", "قل أعوذ برب الفلق، من شر ما خلق، ومن شر غاسق إذا وقب، ومن شر النفاثات في العقد، ومن شر حاسد إذا حسد|3|أبو داود والترمذي", "قل أعوذ برب الناس، ملك الناس، إله الناس، من شر الوسواس الخناس، الذي يوسوس في صدور الناس، من الجنة والناس|3|أبو داود والترمذي", "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت|1|البخاري", "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم|3|أبو داود والترمذي", "رضيت بالله ربا، وبالإسلام دينا، وبمحمد صلى الله عليه وسلم نبيا|3|أبو داود", "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين|1|الحاكم", "اللهم إني أسألك العفو والعافية في الدنيا والآخرة|1|أبو داود", "اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت|3|أبو داود", "حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم|7|أبو داود", "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير|100|البخاري ومسلم", "سبحان الله وبحمده|100|مسلم"], "النوم": ["باسمك اللهم أموت وأحيا|1|البخاري", "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ|1|البخاري", "اللهم قني عذابك يوم تبعث عبادك|3|أبو داود", "سبحان الله|33|البخاري ومسلم", "الحمد لله|33|البخاري ومسلم", "الله أكبر|34|البخاري ومسلم", "باسمك ربي وضعت جنبي، وبك أرفعه، فإن أمسكت نفسي فارحمها، وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين|1|البخاري ومسلم", "الحمد لله الذي أطعمنا وسقانا، وكفانا وآوانا، فكم ممن لا كافي له ولا مؤوي|1|مسلم"], "الاستيقاظ": ["الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور|1|البخاري"], "بعد الصلاة": ["أستغفر الله|3|مسلم", "اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام|1|مسلم", "سبحان الله|33|مسلم", "الحمد لله|33|مسلم", "الله أكبر|33|مسلم", "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير|1|مسلم", "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ|1|النسائي", "اللهم أعني على ذكرك وشكرك وحسن عبادتك|1|أبو داود"], "السفر": ["الله أكبر|3|مسلم", "سبحان الذي سخر لنا هذا وما كنا له مقرنين وإنا إلى ربنا لمنقلبون|1|مسلم", "اللهم إنا نسألك في سفرنا هذا البر والتقوى، ومن العمل ما ترضى|1|مسلم", "عند الرجوع: آيبون تائبون عابدون لربنا حامدون|1|مسلم"], "يومي": ["عند الخروج من البيت: بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله|1|أبو داود والترمذي", "دخول المسجد: اللهم افتح لي أبواب رحمتك|1|مسلم", "الخروج من المسجد: اللهم إني أسألك من فضلك|1|مسلم", "دخول الخلاء: اللهم إني أعوذ بك من الخبث والخبائث|1|البخاري ومسلم", "الخروج من الخلاء: غفرانك|1|أبو داود", "قبل الأكل: بسم الله|1|البخاري ومسلم", "بعد الأكل: الحمد لله الذي أطعمني هذا ورزقنيه من غير حول مني ولا قوة|1|الترمذي"], "أدعية قرآنية": ["ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار|1|البقرة 201", "ربنا لا تؤاخذنا إن نسينا أو أخطأنا|1|البقرة 286", "ربنا لا تزغ قلوبنا بعد إذ هديتنا وهب لنا من لدنك رحمة إنك أنت الوهاب|1|آل عمران 8", "رب اشرح لي صدري ويسر لي أمري|1|طه 25-26", "رب زدني علما|1|طه 114", "رب اجعلني مقيم الصلاة ومن ذريتي ربنا وتقبل دعاء|1|إبراهيم 40", "لا إله إلا أنت سبحانك إني كنت من الظالمين|1|الأنبياء 87", "رب اغفر وارحم وأنت خير الراحمين|1|المؤمنون 118", "ربنا هب لنا من أزواجنا وذرياتنا قرة أعين واجعلنا للمتقين إماما|1|الفرقان 74", "رب إني لما أنزلت إلي من خير فقير|1|القصص 24"], "أدعية نبوية": ["اللهم إني أسألك الهدى والتقى والعفاف والغنى|1|مسلم", "يا مقلب القلوب ثبت قلبي على دينك|1|الترمذي", "اللهم إنك عفو تحب العفو فاعف عني|1|الترمذي", "اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والبخل والجبن، وضلع الدين وغلبة الرجال|1|البخاري", "اللهم أصلح لي ديني الذي هو عصمة أمري، وأصلح لي دنياي التي فيها معاشي، وأصلح لي آخرتي التي فيها معادي|1|مسلم", "اللهم إني أعوذ بك من زوال نعمتك، وتحول عافيتك، وفجاءة نقمتك، وجميع سخطك|1|مسلم", "اللهم اغفر لي وارحمني واهدني وعافني وارزقني|1|مسلم", "اللهم مصرف القلوب صرف قلوبنا على طاعتك|1|مسلم", "اللهم إني أعوذ بك من علم لا ينفع، ومن قلب لا يخشع، ومن نفس لا تشبع، ومن دعوة لا يستجاب لها|1|مسلم", "اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمن سواك|1|الترمذي"], "الكرب والهم": ["لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم، لا إله إلا الله رب السماوات ورب الأرض ورب العرش الكريم|1|البخاري ومسلم", "اللهم رحمتك أرجو، فلا تكلني إلى نفسي طرفة عين، وأصلح لي شأني كله، لا إله إلا أنت|1|أبو داود", "الله الله ربي لا أشرك به شيئا|1|أبو داود", "إنا لله وإنا إليه راجعون، اللهم أجرني في مصيبتي وأخلف لي خيرا منها|1|مسلم", "اللهم لا سهل إلا ما جعلته سهلا، وأنت تجعل الحزن إذا شئت سهلا|1|ابن حبان", "حسبنا الله ونعم الوكيل|7|البخاري"], "المرض والرقية": ["أذهب البأس رب الناس، اشف أنت الشافي، لا شفاء إلا شفاؤك، شفاء لا يغادر سقما|1|البخاري ومسلم", "لا بأس، طهور إن شاء الله|1|البخاري", "أسأل الله العظيم رب العرش العظيم أن يشفيك|7|أبو داود والترمذي", "بسم الله (ضع يدك على موضع الألم)|3|مسلم", "أعوذ بالله وقدرته من شر ما أجد وأحاذر|7|مسلم", "بسم الله أرقيك، من كل شيء يؤذيك، من شر كل نفس أو عين حاسد الله يشفيك، بسم الله أرقيك|1|مسلم", "أعيذكما بكلمات الله التامة من كل شيطان وهامة، ومن كل عين لامة|1|البخاري"], "المطر والريح": ["اللهم صيبا نافعا|1|البخاري", "مطرنا بفضل الله ورحمته|1|البخاري ومسلم", "اللهم حوالينا ولا علينا|1|البخاري ومسلم", "اللهم أغثنا|3|البخاري ومسلم", "اللهم إني أسألك خيرها، وخير ما فيها، وخير ما أرسلت به، وأعوذ بك من شرها، وشر ما فيها، وشر ما أرسلت به|1|مسلم"], "الوضوء والأذان": ["قبل الوضوء: بسم الله|1|أبو داود", "بعد الوضوء: أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمدا عبده ورسوله|1|مسلم", "اللهم اجعلني من التوابين واجعلني من المتطهرين|1|الترمذي", "عند «حي على الصلاة» و«حي على الفلاح»: لا حول ولا قوة إلا بالله|1|مسلم", "بعد الأذان: اللهم رب هذه الدعوة التامة والصلاة القائمة، آت محمدا الوسيلة والفضيلة، وابعثه مقاما محمودا الذي وعدته|1|البخاري"], "داخل الصلاة": ["سبحانك اللهم وبحمدك، وتبارك اسمك، وتعالى جدك، ولا إله غيرك|1|أبو داود والترمذي", "اللهم باعد بيني وبين خطاياي كما باعدت بين المشرق والمغرب، اللهم نقني من خطاياي كما ينقى الثوب الأبيض من الدنس، اللهم اغسل خطاياي بالماء والثلج والبرد|1|البخاري ومسلم", "في الركوع: سبحان ربي العظيم|3|مسلم", "في السجود: سبحان ربي الأعلى|3|مسلم", "سبحانك اللهم ربنا وبحمدك، اللهم اغفر لي|1|البخاري ومسلم", "بين السجدتين: رب اغفر لي|2|أبو داود والنسائي", "اللهم إني أعوذ بك من عذاب القبر، ومن عذاب جهنم، ومن فتنة المحيا والممات، ومن فتنة المسيح الدجال|1|البخاري ومسلم"], "الاستغفار والتسبيح": ["أستغفر الله وأتوب إليه|100|البخاري ومسلم", "سبحان الله العظيم وبحمده|10|الترمذي", "سبحان الله وبحمده، سبحان الله العظيم|10|البخاري ومسلم", "سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر|10|مسلم", "لا حول ولا قوة إلا بالله|10|البخاري ومسلم", "اللهم صل على محمد وعلى آل محمد، كما صليت على إبراهيم وعلى آل إبراهيم، إنك حميد مجيد، اللهم بارك على محمد وعلى آل محمد، كما باركت على إبراهيم وعلى آل إبراهيم، إنك حميد مجيد|10|البخاري ومسلم"], "المجلس واللباس": ["كفارة المجلس: سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك|1|الترمذي", "لبس الثوب: الحمد لله الذي كساني هذا ورزقنيه من غير حول مني ولا قوة|1|أبو داود", "عند العطاس: الحمد لله|1|البخاري", "لمن عطس وحمد الله: يرحمك الله|1|البخاري", "رد العاطس: يهديكم الله ويصلح بالكم|1|البخاري", "للمتزوج: بارك الله لك، وبارك عليك، وجمع بينكما في خير|1|أبو داود والترمذي", "لمن أفطرت عنده: أفطر عندكم الصائمون، وأكل طعامكم الأبرار، وصلت عليكم الملائكة|1|أبو داود", "عند الإفطار: ذهب الظمأ، وابتلت العروق، وثبت الأجر إن شاء الله|1|أبو داود", "عند الغضب: أعوذ بالله من الشيطان الرجيم|1|البخاري ومسلم", "دخول السوق: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، يحيي ويميت وهو حي لا يموت، بيده الخير وهو على كل شيء قدير|1|الترمذي"], "للميت": ["اللهم اغفر له وارحمه، وعافه واعف عنه، وأكرم نزله، ووسع مدخله|1|مسلم", "زيارة القبور: السلام عليكم أهل الديار من المؤمنين والمسلمين، وإنا إن شاء الله بكم للاحقون، نسأل الله لنا ولكم العافية|1|مسلم"], "الحج والعمرة": ["التلبية: لبيك اللهم لبيك، لبيك لا شريك لك لبيك، إن الحمد والنعمة لك والملك، لا شريك لك|1|البخاري ومسلم", "عند الحجر الأسود: الله أكبر|1|البخاري", "بين الركن اليماني والحجر الأسود: ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار|1|أبو داود", "عند الصعود للصفا أول مرة: إن الصفا والمروة من شعائر الله، أبدأ بما بدأ الله به|1|مسلم", "على الصفا والمروة: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، لا إله إلا الله وحده، أنجز وعده، ونصر عبده، وهزم الأحزاب وحده (مع التكبير والدعاء)|3|مسلم", "يوم عرفة: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير|100|الترمذي"]};
+let favs=[];try{const f=JSON.parse(localStorage.getItem("noor-fav-dhikr"));if(Array.isArray(f))favs=f}catch(e){}
+const card=x=>{const [t,c0,r]=x.split("|"),c=left(x,c0);return `<div class="item"><button class="dk" data-c="${c}" ${+c?"":"disabled"}>${t}<small>${r} · الباقي: <b>${c}</b></small></button><button class="sv" data-k="${x}" aria-label="المفضلة">${favs.includes(x)?"★":"☆"}</button><button class="sh" data-k="${x}">مشاركة</button><button class="im" data-k="${x}">صورة</button></div>`};
+const none=t=>`<p class="note">${t}</p>`;
+function show(id){
+  ["home","adhkar","athan","tasbih","favs","settings","names","qibla","track","qada","zakat","nawawi","imsak","kahf"].forEach(s=>$(s).hidden=s!==id);
+  const tab=id==="favs"||id==="settings"?id:"home";
+  document.querySelectorAll("#tabs button").forEach(b=>b.dataset.s===tab?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  if(id==="favs")$("favlist").innerHTML=favs.map(card).join("")||none("ما عندك حتى ذكر هنا. اضغط ☆ تحت أي ذكر.");
+  scrollTo(0,0);
+}
+function dhikr(k){$("dhikr").innerHTML=D[k].map(card).join("");document.querySelectorAll("#cats button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===k))}
+$("cats").innerHTML=Object.keys(D).map(k=>`<button>${k}</button>`).join("");
+$("cats").onclick=e=>{const b=e.target.closest("button");if(b){dhikr(b.textContent);$("dhikr").scrollIntoView({behavior:"smooth"})}};
+dhikr(new Date().getHours()>=15?"المساء":"الصباح");
+document.querySelector("main").addEventListener("click",e=>{
+  const sh=e.target.closest(".sh");if(sh){share(sh.dataset.k);return}
+  const sv=e.target.closest(".sv");
+  if(sv){const k=sv.dataset.k;favs=favs.includes(k)?favs.filter(x=>x!==k):[...favs,k];save("noor-fav-dhikr",JSON.stringify(favs));document.querySelectorAll(".sv").forEach(b=>b.textContent=favs.includes(b.dataset.k)?"★":"☆");if(!$("favs").hidden)show("favs");return}
+  const d=e.target.closest(".dk");
+  if(d){const c=d.dataset.c-1;d.dataset.c=c;d.querySelector("b").textContent=c;d.disabled=!c;remember(d.parentElement.querySelector(".sv").dataset.k,c);return}
+  const go=e.target.closest("[data-go]");
+  if(go){show(go.dataset.go);if(go.dataset.go==="athan")times();if(go.dataset.go==="qibla")qibla();if(go.dataset.go==="track")track()}
+});
+const plain=t=>t.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,"").replace(/[أإآٱ]/g,"ا");
+const all=[...new Set(Object.values(D).flat())];
+$("hq").oninput=e=>{const v=plain(e.target.value.trim());document.querySelector(".grid").hidden=!!v;
+  const cats=Object.keys(D).filter(k=>plain(k).includes(v)).flatMap(k=>D[k]);
+  const hits=v?[...new Set([...cats,...all.filter(x=>plain(x.split("|")[0]).includes(v))])]:[];
+  $("found").innerHTML=v?hits.map(card).join("")||none("ما لقينا والو. جرّب كلمة أخرى."):""};
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.s)};
+const host=document.documentElement.dataset.theme;
+function theme(t){const v=[host,"light","dark"][t],r=document.documentElement;v?r.dataset.theme=v:delete r.dataset.theme;document.querySelectorAll("#themes button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.t===t));save("noor-theme",t)}
+$("themes").onclick=e=>{const b=e.target.closest("button");if(b)theme(+b.dataset.t)};
+theme(load("noor-theme",0));
+let size=load("noor-dsize",1.2);
+function zoom(d){size=Math.min(2.2,Math.max(1,size+d));document.documentElement.style.setProperty("--fs",size+"rem");save("noor-dsize",size)}
+$("sm").onclick=()=>zoom(-.15);$("lg").onclick=()=>zoom(.15);zoom(0);
+document.addEventListener("contextmenu",e=>{if(!["INPUT","TEXTAREA","IMG"].includes(e.target.tagName))e.preventDefault()});
+const cities=[["1 - أدرار", 27.87, -0.29], ["2 - الشلف", 36.17, 1.33], ["3 - الأغواط", 33.8, 2.87], ["4 - أم البواقي", 35.88, 7.11], ["5 - باتنة", 35.56, 6.17], ["6 - بجاية", 36.75, 5.06], ["7 - بسكرة", 34.85, 5.73], ["8 - بشار", 31.62, -2.22], ["9 - البليدة", 36.47, 2.83], ["10 - البويرة", 36.37, 3.9], ["11 - تمنراست", 22.79, 5.53], ["12 - تبسة", 35.4, 8.12], ["13 - تلمسان", 34.88, -1.32], ["14 - تيارت", 35.37, 1.32], ["15 - تيزي وزو", 36.71, 4.05], ["16 - الجزائر", 36.75, 3.06], ["17 - الجلفة", 34.67, 3.25], ["18 - جيجل", 36.82, 5.77], ["19 - سطيف", 36.19, 5.41], ["20 - سعيدة", 34.83, 0.15], ["21 - سكيكدة", 36.88, 6.91], ["22 - سيدي بلعباس", 35.19, -0.63], ["23 - عنابة", 36.9, 7.77], ["24 - قالمة", 36.46, 7.43], ["25 - قسنطينة", 36.37, 6.61], ["26 - المدية", 36.26, 2.75], ["27 - مستغانم", 35.93, 0.09], ["28 - المسيلة", 35.71, 4.54], ["29 - معسكر", 35.4, 0.14], ["30 - ورقلة", 31.95, 5.33], ["31 - وهران", 35.7, -0.63], ["32 - البيض", 33.68, 1.02], ["33 - إليزي", 26.48, 8.48], ["34 - برج بوعريريج", 36.07, 4.76], ["35 - بومرداس", 36.76, 3.48], ["36 - الطارف", 36.77, 8.31], ["37 - تندوف", 27.67, -8.15], ["38 - تيسمسيلت", 35.61, 1.81], ["39 - الوادي", 33.37, 6.86], ["40 - خنشلة", 35.44, 7.14], ["41 - سوق أهراس", 36.29, 7.95], ["42 - تيبازة", 36.59, 2.45], ["43 - ميلة", 36.45, 6.26], ["44 - عين الدفلى", 36.26, 1.97], ["45 - النعامة", 33.27, -0.31], ["46 - عين تموشنت", 35.3, -1.14], ["47 - غرداية", 32.49, 3.67], ["48 - غليزان", 35.74, 0.56], ["جانيت", 24.55, 9.48]];
+$("city").innerHTML=cities.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join("");
+let w=null;try{w=localStorage.getItem("noor-w48")}catch(e){}
+$("city").value=w??15;
+function times(){
+  const [,lat,lng]=cities[+$("city").value],now=new Date(Date.now()+36e5+(window.dayOff||0)*864e5),R=Math.PI/180;
+  const d=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),12)/864e5+2440587.5-2451545;
+  const g=(357.529+.98560028*d)*R,q=(280.459+.98564736*d)%360,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=(23.439-.00000036*d)*R;
+  const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R/15,dec=Math.asin(Math.sin(e)*Math.sin(L));
+  const eq=((q/15-ra+12)%24+24)%24-12,noon=13-lng/15-eq;
+  const T=a=>Math.acos((-Math.sin(a*R)-Math.sin(lat*R)*Math.sin(dec))/(Math.cos(lat*R)*Math.cos(dec)))/R/15;
+  const asr=-Math.atan(1/(1+Math.tan(Math.abs(lat*R-dec))))/R;
+  const list=[["الفجر",noon-T(18)],["الشروق",noon-T(.833)],["الظهر",noon],["العصر",noon+T(asr)],["المغرب",noon+T(.833)+.05],["العشاء",noon+T(17)]];
+  const h=now.getUTCHours()+now.getUTCMinutes()/60;
+  let n=list.findIndex((x,i)=>i!==1&&x[1]>h);if(n<0)n=0;
+  const f=t=>{const m=Math.round(t*60);return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+  window.today=list;$("next-p").textContent="الصلاة القادمة: "+list[n][0];
+  $("times").innerHTML=list.map((x,i)=>`<div class="time${i===n?" on":""}"><span>${x[0]}</span><span>${f(x[1])}</span></div>`).join("");
+}
+$("city").onchange=()=>{save("noor-w48",$("city").value);times()};
+setInterval(times,60000);times();
+const GPS=cities.length;
+function useGps(lat,lng){
+  const k=Math.cos(lat*Math.PI/180),dist=c=>Math.hypot(c[1]-lat,(c[2]-lng)*k);
+  const near=cities.slice(0,GPS).reduce((a,b)=>dist(b)<dist(a)?b:a);
+  cities[GPS]=["موقعي",lat,lng];
+  if(!$("city").options[GPS])$("city").add(new Option("",GPS));
+  $("city").options[GPS].text="موقعي (قريب من "+near[0].replace(/^\d+ - /,"")+")";
+}
+try{const p=JSON.parse(localStorage.getItem("noor-gps"));if(p){useGps(p[0],p[1]);if(w==GPS){$("city").value=GPS;times()}}}catch(e){}
+$("gps").onclick=()=>{
+  const say=t=>$("gps-msg").textContent=t;
+  const fail=()=>say("ما قدرناش نقراو موقعك. فعّل الـ GPS واسمح بالموقع، أو اختر ولايتك من القائمة.");
+  if(!navigator.geolocation)return fail();
+  say("جاري تحديد الموقع...");
+  navigator.geolocation.getCurrentPosition(({coords:{latitude:a,longitude:o}})=>{
+    if(a<18.9||a>37.2||o<-8.7||o>12)return say("موقعك خارج الجزائر، والتطبيق يحسب مواقيت الجزائر فقط.");
+    useGps(a,o);$("city").value=GPS;save("noor-w48",GPS);save("noor-gps",JSON.stringify([a,o]));times();say("تم تحديد موقعك.");
+  },fail,{enableHighAccuracy:true,timeout:15000});
+};
+let tas=load("noor-tas",0);
+const count=v=>{tas=v;$("count").textContent=ar(v);save("noor-tas",v)};
+$("count").onclick=()=>{count(tas+1);if(vib){const hit=goal&&tas%goal===0;navigator.vibrate?.(hit?[200,100,200]:30)}if(goal&&tas%goal===0)toast("كملت "+goal)};$("zero").onclick=()=>count(0);count(tas);
+
+let tt;
+function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2500)}
+async function share(k){
+  const [t,c,r]=k.split("|"),text=`${t}\n(${r})\nمن تطبيق نور`;
+  const NS=window.Capacitor?.Plugins?.Share;if(NS){try{await NS.share({text})}catch(e){}return}
+  if(navigator.share){try{await navigator.share({text});return}catch(e){if(e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(text);toast("تم نسخ الذكر، ألصقه وين تحب.")}catch(e){toast("ما قدرناش نشاركو من هنا.")}
+}
+var getJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+"الرحمن الرحيم الملك القدوس السلام المؤمن المهيمن العزيز الجبار المتكبر الخالق البارئ المصور الغفار القهار الوهاب الرزاق الفتاح العليم القابض الباسط الخافض الرافع المعز المذل السميع البصير الحكم العدل اللطيف الخبير الحليم العظيم الغفور الشكور العلي الكبير الحفيظ المقيت الحسيب الجليل الكريم الرقيب المجيب الواسع الحكيم الودود المجيد الباعث الشهيد الحق الوكيل القوي المتين الولي الحميد المحصي المبدئ المعيد المحيي المميت الحي القيوم الواجد الماجد الواحد الصمد القادر المقتدر المقدم المؤخر الأول الآخر الظاهر الباطن الوالي المتعالي البر التواب المنتقم العفو الرؤوف مالك_الملك ذو_الجلال_والإكرام المقسط الجامع الغني المغني المانع الضار النافع النور الهادي البديع الباقي الوارث الرشيد الصبور".split(" ").forEach((n,i)=>$("nm").insertAdjacentHTML("beforeend",`<div class="set" style="text-align:center;margin:0"><small>${i+1}</small><br>${n.replace(/_/g," ")}</div>`));
+let bearing=0;
+function qibla(){
+  const c=cities[+$("city").value],R=Math.PI/180,a=c[1]*R,d=(39.8262-c[2])*R,k=21.4225*R;
+  bearing=(Math.atan2(Math.sin(d),Math.cos(a)*Math.tan(k)-Math.sin(a)*Math.cos(d))/R+360)%360;
+  $("qt").textContent=`القبلة على ${Math.round(bearing)}° من الشمال (${c[0].replace(/^\d+ - /,"")}). بدّل المكان من صفحة الأذان.`;
+  turn(0);
+}
+function turn(h){$("dial").firstElementChild.style.transform=`rotate(${bearing-h}deg)`}
+function onTurn(e){const h=e.webkitCompassHeading??(e.absolute&&e.alpha!=null?360-e.alpha:null);if(h!=null){turn(h);$("qm").textContent="البوصلة خدامة. السهم يبين القبلة."}}
+$("compass").onclick=async()=>{
+  $("qm").textContent="إذا السهم ما تحركش، هاتفك أو المتصفح ما يدعمش البوصلة. استعمل الدرجة المكتوبة.";
+  try{const D0=window.DeviceOrientationEvent;if(D0&&D0.requestPermission&&await D0.requestPermission()!=="granted")return}catch(e){return}
+  addEventListener("deviceorientationabsolute",onTurn);addEventListener("deviceorientation",onTurn);
+};
+const prayers=["الفجر","الظهر","العصر","المغرب","العشاء"],dayKey=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.toLocaleDateString("en-CA")};
+let log=getJ("noor-log",{});
+function track(){
+  const t=log[dayKey(0)]||[];
+  $("pr").innerHTML=prayers.map((p,i)=>`<button data-p="${i}" aria-pressed="${t.includes(i)}">${p}</button>`).join("");
+  $("week").innerHTML=[0,1,2,3,4,5,6].map(n=>`<div class="time"><span>${new Date(Date.now()-n*864e5).toLocaleDateString("ar-DZ",{weekday:"long"})}</span><span>${(log[dayKey(n)]||[]).length} / 5</span></div>`).join("");
+}
+$("pr").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.p,k=dayKey(0),t=log[k]||[];log[k]=t.includes(i)?t.filter(x=>x!==i):[...t,i];save("noor-log",JSON.stringify(log));track()};
+let qd=load("noor-qada",0);
+const qada=v=>{qd=Math.max(0,v);$("qn").textContent=qd;save("noor-qada",qd)};
+$("qp").onclick=()=>qada(qd+1);$("qm1").onclick=()=>qada(qd-1);qada(qd);
+function zakat(){
+  const m=+$("money").value,g=+$("gold").value,n=85*g;
+  $("zr").textContent=!(m>0&&g>0)?"دخّل المبلغ وسعر الذهب.":m>=n?`الزكاة الواجبة: ${Math.round(m*.025).toLocaleString("en-US")} دج (النصاب ${Math.round(n).toLocaleString("en-US")} دج)`:`مالك تحت النصاب (${Math.round(n).toLocaleString("en-US")} دج)، ما عليكش زكاة فيه.`;
+}
+$("money").oninput=$("gold").oninput=zakat;zakat();
+let adj=+getJ("noor-hadj",0);
+const hd=n=>new Date(Date.now()+(n+adj)*864e5);
+const hf=new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura",{month:"numeric",day:"numeric"});
+function hijri(){
+  let next="";
+  for(let n=0;n<400&&!next;n++){const q=Object.fromEntries(hf.formatToParts(hd(n)).map(x=>[x.type,+x.value])),ev={"9/1":"رمضان","10/1":"عيد الفطر","12/10":"عيد الأضحى"}[q.month+"/"+q.day];if(ev)next=n?`باقي ${n} يوم على ${ev}`:`اليوم ${ev}`}
+  $("hij").textContent=hd(0).toLocaleDateString("ar-DZ-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"})+" (تقديري)\n"+new Date().toLocaleDateString("ar-DZ",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" م\n"+next;
+}
+const shift=d=>{adj=Math.max(-2,Math.min(2,adj+d));save("noor-hadj",adj);hijri();toast("التعديل: "+adj+" يوم")};
+$("hm").onclick=()=>shift(-1);$("hp").onclick=()=>shift(1);hijri();
+let west=load("noor-west",0);
+const fix=n=>{const v=west?n.nodeValue.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632):n.nodeValue.replace(/[0-9]/g,d=>String.fromCharCode(1632+ +d));if(v!==n.nodeValue)n.nodeValue=v};
+function walk(el){if(el.nodeType===3)return fix(el);const w=document.createTreeWalker(el,4);let n;while(n=w.nextNode())fix(n)}
+new MutationObserver(l=>l.forEach(m=>m.type==="characterData"?fix(m.target):m.addedNodes.forEach(walk))).observe(document.querySelector("main"),{subtree:true,childList:true,characterData:true});
+function digits(v){west=v;save("noor-west",v);walk(document.querySelector("main"));document.querySelectorAll("#digits button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.d===v))}
+$("digits").onclick=e=>{const b=e.target.closest("button");if(b)digits(+b.dataset.d)};
+digits(west);
+
+function getP(){const day=new Date().toLocaleDateString("en-CA");try{const p=JSON.parse(localStorage.getItem("noor-prog"));if(p&&p.day===day)return p}catch(e){}return{day,m:{}}}
+function left(x,c){return getP().m[x]??c}
+function remember(x,c){const p=getP();p.m[x]=c;save("noor-prog",JSON.stringify(p))}
+let goal=load("noor-goal",0),vib=+getJ("noor-vib",1);
+function tset(){document.querySelectorAll("#goal button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.g===goal));$("vib").textContent=vib?"مفعّل":"متوقف";$("vib").setAttribute("aria-pressed",!!vib)}
+$("goal").onclick=e=>{const b=e.target.closest("button");if(b){goal=+b.dataset.g;save("noor-goal",goal);tset()}};
+$("vib").onclick=()=>{vib=vib?0:1;save("noor-vib",vib);tset()};tset();
+function accent(i){const st=document.documentElement.style,v=["","#173f66","#5a3a22"][i];v?st.setProperty("--teal",v):st.removeProperty("--teal");document.querySelectorAll("#accent button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.a===i));save("noor-accent",i)}
+$("accent").onclick=e=>{const b=e.target.closest("button");if(b)accent(+b.dataset.a)};accent(load("noor-accent",0));
+$("exp").onclick=async()=>{const o={};try{Object.keys(localStorage).filter(k=>k.startsWith("noor-")).forEach(k=>o[k]=localStorage.getItem(k))}catch(e){}$("bk").value=JSON.stringify(o);try{await navigator.clipboard.writeText($("bk").value);toast("تنسخت. احفظها في بلاصة آمنة.")}catch(e){$("bk").select();toast("انسخ النص اللي في الخانة.")}};
+$("imp").onclick=()=>{try{const o=Object.entries(JSON.parse($("bk").value)).filter(([k])=>k.startsWith("noor-"));if(!o.length)throw 0;o.forEach(([k,v])=>localStorage.setItem(k,v));location.reload()}catch(e){toast("النسخة ماشي صحيحة.")}};
+[["الأعمال بالنيات", "عن أمير المؤمنين أبي حفص عمر بن الخطاب رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يقول: «إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى، فمن كانت هجرته إلى الله ورسوله فهجرته إلى الله ورسوله، ومن كانت هجرته لدنيا يصيبها أو امرأة ينكحها فهجرته إلى ما هاجر إليه». رواه البخاري ومسلم."], ["الإسلام والإيمان والإحسان", "عن عمر رضي الله عنه أيضا قال: بينما نحن جلوس عند رسول الله صلى الله عليه وسلم ذات يوم، إذ طلع علينا رجل شديد بياض الثياب، شديد سواد الشعر، لا يرى عليه أثر السفر، ولا يعرفه منا أحد، حتى جلس إلى النبي صلى الله عليه وسلم، فأسند ركبتيه إلى ركبتيه، ووضع كفيه على فخذيه، وقال: يا محمد، أخبرني عن الإسلام. فقال رسول الله صلى الله عليه وسلم: «الإسلام أن تشهد أن لا إله إلا الله وأن محمدا رسول الله، وتقيم الصلاة، وتؤتي الزكاة، وتصوم رمضان، وتحج البيت إن استطعت إليه سبيلا». قال: صدقت. فعجبنا له يسأله ويصدقه! قال: فأخبرني عن الإيمان. قال: «أن تؤمن بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، وتؤمن بالقدر خيره وشره». قال: صدقت. قال: فأخبرني عن الإحسان. قال: «أن تعبد الله كأنك تراه، فإن لم تكن تراه فإنه يراك». قال: فأخبرني عن الساعة. قال: «ما المسؤول عنها بأعلم من السائل». قال: فأخبرني عن أماراتها. قال: «أن تلد الأمة ربتها، وأن ترى الحفاة العراة العالة رعاء الشاء يتطاولون في البنيان». ثم انطلق، فلبثت مليا، ثم قال: «يا عمر، أتدري من السائل؟» قلت: الله ورسوله أعلم. قال: «فإنه جبريل أتاكم يعلمكم دينكم». رواه مسلم."], ["أركان الإسلام", "عن أبي عبد الرحمن عبد الله بن عمر بن الخطاب رضي الله عنهما قال: سمعت رسول الله صلى الله عليه وسلم يقول: «بني الإسلام على خمس: شهادة أن لا إله إلا الله وأن محمدا رسول الله، وإقام الصلاة، وإيتاء الزكاة، وحج البيت، وصوم رمضان». رواه البخاري ومسلم."], ["مراحل خلق الإنسان", "عن أبي عبد الرحمن عبد الله بن مسعود رضي الله عنه قال: حدثنا رسول الله صلى الله عليه وسلم، وهو الصادق المصدوق: «إن أحدكم يجمع خلقه في بطن أمه أربعين يوما نطفة، ثم يكون علقة مثل ذلك، ثم يكون مضغة مثل ذلك، ثم يرسل إليه الملك فينفخ فيه الروح، ويؤمر بأربع كلمات: بكتب رزقه، وأجله، وعمله، وشقي أم سعيد. فوالله الذي لا إله غيره إن أحدكم ليعمل بعمل أهل الجنة حتى ما يكون بينه وبينها إلا ذراع فيسبق عليه الكتاب فيعمل بعمل أهل النار فيدخلها، وإن أحدكم ليعمل بعمل أهل النار حتى ما يكون بينه وبينها إلا ذراع فيسبق عليه الكتاب فيعمل بعمل أهل الجنة فيدخلها». رواه البخاري ومسلم."], ["إنكار البدع", "عن أم المؤمنين أم عبد الله عائشة رضي الله عنها قالت: قال رسول الله صلى الله عليه وسلم: «من أحدث في أمرنا هذا ما ليس منه فهو رد». رواه البخاري ومسلم، وفي رواية لمسلم: «من عمل عملا ليس عليه أمرنا فهو رد»."], ["الحلال بين والحرام بين", "عن أبي عبد الله النعمان بن بشير رضي الله عنهما قال: سمعت رسول الله صلى الله عليه وسلم يقول: «إن الحلال بين، وإن الحرام بين، وبينهما أمور مشتبهات لا يعلمهن كثير من الناس، فمن اتقى الشبهات فقد استبرأ لدينه وعرضه، ومن وقع في الشبهات وقع في الحرام، كالراعي يرعى حول الحمى يوشك أن يرتع فيه. ألا وإن لكل ملك حمى، ألا وإن حمى الله محارمه، ألا وإن في الجسد مضغة إذا صلحت صلح الجسد كله، وإذا فسدت فسد الجسد كله، ألا وهي القلب». رواه البخاري ومسلم."], ["الدين النصيحة", "عن أبي رقية تميم بن أوس الداري رضي الله عنه أن النبي صلى الله عليه وسلم قال: «الدين النصيحة». قلنا: لمن؟ قال: «لله، ولكتابه، ولرسوله، ولأئمة المسلمين وعامتهم». رواه مسلم."], ["حرمة دم المسلم وماله", "عن ابن عمر رضي الله عنهما أن رسول الله صلى الله عليه وسلم قال: «أمرت أن أقاتل الناس حتى يشهدوا أن لا إله إلا الله وأن محمدا رسول الله، ويقيموا الصلاة، ويؤتوا الزكاة، فإذا فعلوا ذلك عصموا مني دماءهم وأموالهم إلا بحق الإسلام، وحسابهم على الله تعالى». رواه البخاري ومسلم."], ["الأخذ بالمستطاع", "عن أبي هريرة عبد الرحمن بن صخر رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يقول: «ما نهيتكم عنه فاجتنبوه، وما أمرتكم به فأتوا منه ما استطعتم، فإنما أهلك الذين من قبلكم كثرة مسائلهم واختلافهم على أنبيائهم». رواه البخاري ومسلم."], ["إن الله طيب لا يقبل إلا طيبا", "عن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «إن الله تعالى طيب لا يقبل إلا طيبا، وإن الله أمر المؤمنين بما أمر به المرسلين، فقال تعالى: ﴿يا أيها الرسل كلوا من الطيبات واعملوا صالحا﴾، وقال تعالى: ﴿يا أيها الذين آمنوا كلوا من طيبات ما رزقناكم﴾». ثم ذكر الرجل يطيل السفر أشعث أغبر، يمد يديه إلى السماء: يا رب يا رب، ومطعمه حرام، ومشربه حرام، وملبسه حرام، وغذي بالحرام، فأنى يستجاب له؟ رواه مسلم."], ["ترك الشبهات", "عن أبي محمد الحسن بن علي بن أبي طالب، سبط رسول الله صلى الله عليه وسلم وريحانته رضي الله عنهما قال: حفظت من رسول الله صلى الله عليه وسلم: «دع ما يريبك إلى ما لا يريبك». رواه الترمذي والنسائي، وقال الترمذي: حديث حسن صحيح."], ["ترك ما لا يعني", "عن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «من حسن إسلام المرء تركه ما لا يعنيه». حديث حسن، رواه الترمذي وغيره هكذا."], ["من كمال الإيمان", "عن أبي حمزة أنس بن مالك رضي الله عنه، خادم رسول الله صلى الله عليه وسلم، عن النبي صلى الله عليه وسلم قال: «لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه». رواه البخاري ومسلم."], ["حرمة دم المسلم", "عن ابن مسعود رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «لا يحل دم امرئ مسلم إلا بإحدى ثلاث: الثيب الزاني، والنفس بالنفس، والتارك لدينه المفارق للجماعة». رواه البخاري ومسلم."], ["من خصال الإيمان", "عن أبي هريرة رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: «من كان يؤمن بالله واليوم الآخر فليقل خيرا أو ليصمت، ومن كان يؤمن بالله واليوم الآخر فليكرم جاره، ومن كان يؤمن بالله واليوم الآخر فليكرم ضيفه». رواه البخاري ومسلم."], ["لا تغضب", "عن أبي هريرة رضي الله عنه أن رجلا قال للنبي صلى الله عليه وسلم: أوصني. قال: «لا تغضب». فردد مرارا، قال: «لا تغضب». رواه البخاري."], ["الإحسان في كل شيء", "عن أبي يعلى شداد بن أوس رضي الله عنه عن رسول الله صلى الله عليه وسلم قال: «إن الله كتب الإحسان على كل شيء، فإذا قتلتم فأحسنوا القتلة، وإذا ذبحتم فأحسنوا الذبحة، وليحد أحدكم شفرته، وليرح ذبيحته». رواه مسلم."], ["تقوى الله وحسن الخلق", "عن أبي ذر جندب بن جنادة وأبي عبد الرحمن معاذ بن جبل رضي الله عنهما عن رسول الله صلى الله عليه وسلم قال: «اتق الله حيثما كنت، وأتبع السيئة الحسنة تمحها، وخالق الناس بخلق حسن». رواه الترمذي وقال: حديث حسن، وفي بعض النسخ: حسن صحيح."], ["احفظ الله يحفظك", "عن أبي العباس عبد الله بن عباس رضي الله عنهما قال: كنت خلف النبي صلى الله عليه وسلم يوما، فقال: «يا غلام، إني أعلمك كلمات: احفظ الله يحفظك، احفظ الله تجده تجاهك، إذا سألت فاسأل الله، وإذا استعنت فاستعن بالله، واعلم أن الأمة لو اجتمعت على أن ينفعوك بشيء لم ينفعوك إلا بشيء قد كتبه الله لك، وإن اجتمعوا على أن يضروك بشيء لم يضروك إلا بشيء قد كتبه الله عليك، رفعت الأقلام وجفت الصحف». رواه الترمذي وقال: حديث حسن صحيح. وفي رواية غير الترمذي: «احفظ الله تجده أمامك، تعرف إلى الله في الرخاء يعرفك في الشدة، واعلم أن ما أخطأك لم يكن ليصيبك، وما أصابك لم يكن ليخطئك، واعلم أن النصر مع الصبر، وأن الفرج مع الكرب، وأن مع العسر يسرا»."], ["الحياء من الإيمان", "عن أبي مسعود عقبة بن عمرو الأنصاري البدري رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «إن مما أدرك الناس من كلام النبوة الأولى: إذا لم تستح فاصنع ما شئت». رواه البخاري."], ["الاستقامة", "عن أبي عمرو، وقيل أبي عمرة، سفيان بن عبد الله رضي الله عنه قال: قلت: يا رسول الله، قل لي في الإسلام قولا لا أسأل عنه أحدا غيرك. قال: «قل: آمنت بالله، ثم استقم». رواه مسلم."], ["طريق الجنة", "عن أبي عبد الله جابر بن عبد الله الأنصاري رضي الله عنهما أن رجلا سأل رسول الله صلى الله عليه وسلم فقال: أرأيت إذا صليت المكتوبات، وصمت رمضان، وأحللت الحلال، وحرمت الحرام، ولم أزد على ذلك شيئا، أأدخل الجنة؟ قال: «نعم». رواه مسلم."], ["الطهور شطر الإيمان", "عن أبي مالك الحارث بن عاصم الأشعري رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «الطهور شطر الإيمان، والحمد لله تملأ الميزان، وسبحان الله والحمد لله تملآن، أو تملأ، ما بني السماء والأرض، والصلاة نور، والصدقة برهان، والصبر ضياء، والقرآن حجة لك أو عليك. كل الناس يغدو فبائع نفسه فمعتقها أو موبقها». رواه مسلم."], ["تحريم الظلم", "عن أبي ذر الغفاري رضي الله عنه عن النبي صلى الله عليه وسلم فيما يرويه عن ربه عز وجل أنه قال: «يا عبادي، إني حرمت الظلم على نفسي وجعلته بينكم محرما فلا تظالموا. يا عبادي، كلكم ضال إلا من هديته فاستهدوني أهدكم. يا عبادي، كلكم جائع إلا من أطعمته فاستطعموني أطعمكم. يا عبادي، كلكم عار إلا من كسوته فاستكسوني أكسكم. يا عبادي، إنكم تخطئون بالليل والنهار وأنا أغفر الذنوب جميعا فاستغفروني أغفر لكم. يا عبادي، إنكم لن تبلغوا ضري فتضروني، ولن تبلغوا نفعي فتنفعوني. يا عبادي، لو أن أولكم وآخركم وإنسكم وجنكم كانوا على أتقى قلب رجل واحد منكم ما زاد ذلك في ملكي شيئا. يا عبادي، لو أن أولكم وآخركم وإنسكم وجنكم كانوا على أفجر قلب رجل واحد منكم ما نقص ذلك من ملكي شيئا. يا عبادي، لو أن أولكم وآخركم وإنسكم وجنكم قاموا في صعيد واحد فسألوني فأعطيت كل واحد مسألته ما نقص ذلك مما عندي إلا كما ينقص المخيط إذا أدخل البحر. يا عبادي، إنما هي أعمالكم أحصيها لكم ثم أوفيكم إياها، فمن وجد خيرا فليحمد الله، ومن وجد غير ذلك فلا يلومن إلا نفسه». رواه مسلم."], ["أبواب الصدقة", "عن أبي ذر رضي الله عنه أيضا أن ناسا من أصحاب رسول الله صلى الله عليه وسلم قالوا للنبي صلى الله عليه وسلم: يا رسول الله، ذهب أهل الدثور بالأجور، يصلون كما نصلي، ويصومون كما نصوم، ويتصدقون بفضول أموالهم. قال: «أوليس قد جعل الله لكم ما تصدقون؟ إن بكل تسبيحة صدقة، وكل تكبيرة صدقة، وكل تحميدة صدقة، وكل تهليلة صدقة، وأمر بالمعروف صدقة، ونهي عن منكر صدقة، وفي بضع أحدكم صدقة». قالوا: يا رسول الله، أيأتي أحدنا شهوته ويكون له فيها أجر؟ قال: «أرأيتم لو وضعها في حرام، أكان عليه وزر؟ فكذلك إذا وضعها في الحلال كان له أجر». رواه مسلم."], ["الإصلاح والعدل بين الناس", "عن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «كل سلامى من الناس عليه صدقة كل يوم تطلع فيه الشمس: تعدل بين اثنين صدقة، وتعين الرجل في دابته فتحمله عليها أو ترفع له عليها متاعه صدقة، والكلمة الطيبة صدقة، وبكل خطوة تمشيها إلى الصلاة صدقة، وتميط الأذى عن الطريق صدقة». رواه البخاري ومسلم."], ["البر والإثم", "عن النواس بن سمعان رضي الله عنه عن النبي صلى الله عليه وسلم قال: «البر حسن الخلق، والإثم ما حاك في نفسك وكرهت أن يطلع عليه الناس». رواه مسلم. وعن وابصة بن معبد رضي الله عنه قال: أتيت رسول الله صلى الله عليه وسلم فقال: «جئت تسأل عن البر؟» قلت: نعم. قال: «استفت قلبك، البر ما اطمأنت إليه النفس واطمأن إليه القلب، والإثم ما حاك في النفس وتردد في الصدر وإن أفتاك الناس وأفتوك». حديث وابصة: حديث حسن، رويناه في مسندي الإمامين أحمد بن حنبل والدارمي بإسناد حسن."], ["لزوم السنة واجتناب البدع", "عن أبي نجيح العرباض بن سارية رضي الله عنه قال: وعظنا رسول الله صلى الله عليه وسلم موعظة وجلت منها القلوب، وذرفت منها العيون، فقلنا: يا رسول الله، كأنها موعظة مودع فأوصنا. قال: «أوصيكم بتقوى الله عز وجل، والسمع والطاعة وإن تأمر عليكم عبد، فإنه من يعش منكم فسيرى اختلافا كثيرا، فعليكم بسنتي وسنة الخلفاء الراشدين المهديين، عضوا عليها بالنواجذ، وإياكم ومحدثات الأمور، فإن كل بدعة ضلالة». رواه أبو داود والترمذي، وقال: حديث حسن صحيح."], ["أبواب الخير", "عن معاذ بن جبل رضي الله عنه قال: قلت: يا رسول الله، أخبرني بعمل يدخلني الجنة ويباعدني عن النار. قال: «لقد سألت عن عظيم، وإنه ليسير على من يسره الله تعالى عليه: تعبد الله لا تشرك به شيئا، وتقيم الصلاة، وتؤتي الزكاة، وتصوم رمضان، وتحج البيت». ثم قال: «ألا أدلك على أبواب الخير؟ الصوم جنة، والصدقة تطفئ الخطيئة كما يطفئ الماء النار، وصلاة الرجل في جوف الليل»، ثم تلا: ﴿تتجافى جنوبهم عن المضاجع﴾ حتى بلغ ﴿يعملون﴾، ثم قال: «ألا أخبرك برأس الأمر وعموده وذروة سنامه؟» قلت: بلى يا رسول الله. قال: «رأس الأمر الإسلام، وعموده الصلاة، وذروة سنامه الجهاد». ثم قال: «ألا أخبرك بملاك ذلك كله؟» قلت: بلى يا رسول الله. فأخذ بلسانه وقال: «كف عليك هذا». قلت: يا نبي الله، وإنا لمؤاخذون بما نتكلم به؟ فقال: «ثكلتك أمك! وهل يكب الناس في النار على وجوههم، أو قال على مناخرهم، إلا حصائد ألسنتهم؟». رواه الترمذي وقال: حديث حسن صحيح."], ["حدود الله تعالى", "عن أبي ثعلبة الخشني جرثوم بن ناشر رضي الله عنه عن رسول الله صلى الله عليه وسلم قال: «إن الله تعالى فرض فرائض فلا تضيعوها، وحد حدودا فلا تعتدوها، وحرم أشياء فلا تنتهكوها، وسكت عن أشياء رحمة لكم غير نسيان فلا تبحثوا عنها». حديث حسن، رواه الدارقطني وغيره."], ["الزهد", "عن أبي العباس سهل بن سعد الساعدي رضي الله عنه قال: جاء رجل إلى النبي صلى الله عليه وسلم فقال: يا رسول الله، دلني على عمل إذا عملته أحبني الله وأحبني الناس. فقال: «ازهد في الدنيا يحبك الله، وازهد فيما عند الناس يحبك الناس». حديث حسن، رواه ابن ماجه وغيره بأسانيد حسنة."], ["لا ضرر ولا ضرار", "عن أبي سعيد سعد بن مالك بن سنان الخدري رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: «لا ضرر ولا ضرار». حديث حسن، رواه ابن ماجه والدارقطني وغيرهما مسندا، ورواه مالك في الموطأ مرسلا، وله طرق يقوي بعضها بعضا."], ["البينة على المدعي", "عن ابن عباس رضي الله عنهما أن رسول الله صلى الله عليه وسلم قال: «لو يعطى الناس بدعواهم لادعى رجال أموال قوم ودماءهم، لكن البينة على المدعي واليمين على من أنكر». حديث حسن، رواه البيهقي وغيره هكذا، وبعضه في الصحيحين."], ["تغيير المنكر", "عن أبي سعيد الخدري رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يقول: «من رأى منكم منكرا فليغيره بيده، فإن لم يستطع فبلسانه، فإن لم يستطع فبقلبه، وذلك أضعف الإيمان». رواه مسلم."], ["أخوة الإسلام", "عن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «لا تحاسدوا، ولا تناجشوا، ولا تباغضوا، ولا تدابروا، ولا يبع بعضكم على بيع بعض، وكونوا عباد الله إخوانا. المسلم أخو المسلم: لا يظلمه، ولا يخذله، ولا يكذبه، ولا يحقره. التقوى ههنا»، ويشير إلى صدره ثلاث مرات«. بحسب امرئ من الشر أن يحقر أخاه المسلم. كل المسلم على المسلم حرام: دمه، وماله، وعرضه». رواه مسلم."], ["قضاء حوائج المسلمين", "عن أبي هريرة رضي الله عنه عن النبي صلى الله عليه وسلم قال: «من نفس عن مؤمن كربة من كرب الدنيا نفس الله عنه كربة من كرب يوم القيامة، ومن يسر على معسر يسر الله عليه في الدنيا والآخرة، ومن ستر مسلما ستره الله في الدنيا والآخرة، والله في عون العبد ما كان العبد في عون أخيه، ومن سلك طريقا يلتمس فيه علما سهل الله له به طريقا إلى الجنة، وما اجتمع قوم في بيت من بيوت الله يتلون كتاب الله ويتدارسونه بينهم إلا نزلت عليهم السكينة، وغشيتهم الرحمة، وحفتهم الملائكة، وذكرهم الله فيمن عنده، ومن بطأ به عمله لم يسرع به نسبه». رواه مسلم بهذا اللفظ."], ["فضل الله في كتابة الحسنات", "عن ابن عباس رضي الله عنهما عن رسول الله صلى الله عليه وسلم فيما يرويه عن ربه تبارك وتعالى قال: «إن الله كتب الحسنات والسيئات ثم بين ذلك، فمن هم بحسنة فلم يعملها كتبها الله عنده حسنة كاملة، وإن هم بها فعملها كتبها الله عنده عشر حسنات إلى سبعمائة ضعف إلى أضعاف كثيرة، وإن هم بسيئة فلم يعملها كتبها الله عنده حسنة كاملة، وإن هم بها فعملها كتبها الله سيئة واحدة». رواه البخاري ومسلم في صحيحيهما بهذه الحروف."], ["محبة الله لأوليائه", "عن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «إن الله تعالى قال: من عادى لي وليا فقد آذنته بالحرب، وما تقرب إلي عبدي بشيء أحب إلي مما افترضته عليه، ولا يزال عبدي يتقرب إلي بالنوافل حتى أحبه، فإذا أحببته كنت سمعه الذي يسمع به، وبصره الذي يبصر به، ويده التي يبطش بها، ورجله التي يمشي بها، ولئن سألني لأعطينه، ولئن استعاذني لأعيذنه». رواه البخاري."], ["العفو عن الخطأ والنسيان", "عن ابن عباس رضي الله عنهما أن رسول الله صلى الله عليه وسلم قال: «إن الله تجاوز لي عن أمتي الخطأ والنسيان وما استكرهوا عليه». حديث حسن، رواه ابن ماجه والبيهقي وغيرهما."], ["اغتنام الدنيا للآخرة", "عن ابن عمر رضي الله عنهما قال: أخذ رسول الله صلى الله عليه وسلم بمنكبي فقال: «كن في الدنيا كأنك غريب أو عابر سبيل». وكان ابن عمر رضي الله عنهما يقول: إذا أمسيت فلا تنتظر الصباح، وإذا أصبحت فلا تنتظر المساء، وخذ من صحتك لمرضك، ومن حياتك لموتك. رواه البخاري."], ["اتباع ما جاء به الرسول", "عن أبي محمد عبد الله بن عمرو بن العاص رضي الله عنهما قال: قال رسول الله صلى الله عليه وسلم: «لا يؤمن أحدكم حتى يكون هواه تبعا لما جئت به». قال النووي: حديث حسن صحيح، رويناه في كتاب الحجة بإسناد صحيح."], ["سعة مغفرة الله", "عن أنس بن مالك رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يقول: «قال الله تعالى: يا ابن آدم، إنك ما دعوتني ورجوتني غفرت لك على ما كان منك ولا أبالي. يا ابن آدم، لو بلغت ذنوبك عنان السماء ثم استغفرتني غفرت لك. يا ابن آدم، إنك لو أتيتني بقراب الأرض خطايا ثم لقيتني لا تشرك بي شيئا لأتيتك بقرابها مغفرة». رواه الترمذي وقال: حديث حسن صحيح."]].forEach(([n,t],i)=>$("hd").insertAdjacentHTML("beforeend",`<details class="set"><summary>الحديث ${i+1}: ${n}</summary><p style="font-size:var(--fs,1.2rem);line-height:2">${t}</p></details>`));
+document.querySelectorAll("main section:not(#home)").forEach(x=>x.insertAdjacentHTML("afterbegin",'<button class="back">→ رجوع</button>'));
+let popping=false;const baseShow=show;
+show=id=>{const same=!$(id).hidden;baseShow(id);if(!popping&&!same)try{history.pushState({s:id},"")}catch(e){}};
+addEventListener("popstate",e=>{popping=true;show(e.state?.s||"home");popping=false});
+document.querySelector("main").addEventListener("click",e=>{if(e.target.closest(".back")){if(history.state?.s)history.back();else show("home")}});
+
+const LN=window.Capacitor?.Plugins?.LocalNotifications;
+let voice=load("noor-voice",0),rem=load("noor-rem",0),pre=load("noor-pre",0),bg=load("noor-bg",0),busy=false;
+const bgSay=t=>$("bg-msg").textContent=t;
+function bgUi(){$("bg").textContent=bg?"أذان الصلاة: مفعّل":"أذان الصلاة: متوقف";$("bg").setAttribute("aria-pressed",!!bg);document.querySelectorAll("#pre button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.m===pre))}
+async function plan(){
+  if(!LN||busy)return;busy=true;
+  try{
+    const old=(await LN.getPending()).notifications;
+    const ids=old.filter(n=>n.id!==9999).map(n=>({id:n.id}));if(ids.length)await LN.cancel({notifications:ids});
+    const kf=load("noor-kahf",0),fs=load("noor-fast",0);
+    if(bg||rem||kf||fs){
+      await LN.createChannel({id:"dhikr",name:"تذكير الأذكار",importance:4});
+      await LN.createChannel({id:"takbir",name:"تكبير الأذان",importance:5,sound:"takbir.mp3",vibration:true,visibility:1});
+      const hasFajr=await fetch("fajr.mp3").then(r=>r.ok).catch(()=>false);
+      for(const c of ["adhan"+(voice+1),...(hasFajr?["fajr"]:[])])await LN.createChannel({id:c,name:c==="fajr"?"أذان الفجر":"الأذان "+(voice+1),importance:5,sound:c+".mp3",vibration:true,visibility:1});
+      const list=[],qi=load("noor-qiyam",0);
+      for(let n=0;n<30;n++){
+        window.dayOff=n;times();
+        const d=new Date(Date.now()+36e5+n*864e5);
+        const due=[];
+        window.today.forEach((x,i)=>{if(i===1||getJ("noor-off",[]).includes(i))return;const m=Math.round(x[1]*60);
+          due.push([m,`حان وقت ${x[0]}`,i===0&&hasFajr?"fajr":"adhan"+(voice+1)]);
+          if(pre)due.push([m-pre,`باقي ${pre} د على ${x[0]}`,"takbir"])});
+        if(qi)due.push([Math.round(window.today[0][1]*60)-30,"وقت قيام الليل","takbir"]);
+        const at=(h,body,id)=>{const t=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),h)-36e5);if(t>Date.now())list.push({id,title:"نور",body,channelId:"dhikr",schedule:{at:t,allowWhileIdle:true}})};
+        if(kf&&d.getUTCDay()===5)at(9,"احمل مصحفك وابدأ في قراءة سورة الكهف",2000+n);
+        if(fs){const q=Object.fromEntries(hf.formatToParts(hd(n+1)).map(x=>[x.type,+x.value])),w=(d.getUTCDay()+1)%7,white=q.day>=13&&q.day<=15,no=q.month===9||(q.month===10&&q.day===1)||(q.month===12&&q.day>=10&&q.day<=13);
+          if(!no&&(white||w===1||w===4))at(20,white?"غداً من الأيام البيض (تقديرياً)، تسحّر وانوِ الصيام":`غداً ${w===1?"الاثنين":"الخميس"}، تذكير بصيام التطوع`,3000+n)}
+        if(bg)due.forEach(([m,body,ch],i)=>{const at=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),0,m)-36e5);if(at>Date.now())list.push({id:n*20+i+1,title:"نور",body,channelId:ch,schedule:{at,allowWhileIdle:true}})});
+        if(rem)[[0,"أذكار الصباح"],[3,"أذكار المساء"]].forEach(([k,body],j)=>{const at=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),0,Math.round(window.today[k][1]*60)+30)-36e5);if(at>Date.now())list.push({id:1000+n*2+j,title:"نور",body,channelId:"dhikr",schedule:{at,allowWhileIdle:true}})});
+      }
+      await LN.schedule({notifications:list});
+      bgSay("التنبيهات مبرمجة لـ 30 يوم.");
+    }else bgSay("المنبه متوقف.");
+  }catch(e){bgSay("ما قدرناش نبرمجو المنبه. تأكد من إذن الإشعارات.")}
+  window.dayOff=0;times();busy=false;
+}
+$("bg").onclick=async()=>{
+  if(!LN)return bgSay("المنبه والهاتف مسكر يخدم غير في تطبيق الأندرويد.");
+  if(!bg&&(await LN.requestPermissions()).display!=="granted")return bgSay("اسمح بالإشعارات من إعدادات الهاتف.");
+  bg=bg?0:1;save("noor-bg",bg);bgUi();plan();
+};
+$("pre").onclick=e=>{const b=e.target.closest("button");if(b){pre=+b.dataset.m;save("noor-pre",pre);bgUi();plan()}};
+document.addEventListener("visibilitychange",plan);
+$("city").addEventListener("change",plan);function qUi(){const q=load("noor-qiyam",0);$("qiyam").textContent=q?"منبه قيام الليل: مفعّل":"منبه قيام الليل: متوقف";$("qiyam").setAttribute("aria-pressed",!!q)}
+$("qiyam").onclick=()=>{save("noor-qiyam",load("noor-qiyam",0)?0:1);qUi();plan()};qUi();
+const takbir=new Audio("takbir.mp3");
+$("try").onclick=()=>{takbir.currentTime=0;takbir.play().catch(()=>bgSay("ملف takbir.mp3 ماشي موجود مع التطبيق."))};
+bgUi();plan();
+
+function nextPrayer(){
+  times();const d=new Date(Date.now()+36e5),now=d.getUTCHours()*60+d.getUTCMinutes();
+  const l=window.today.filter((x,i)=>i!==1).map(x=>[x[0],Math.round(x[1]*60)]);
+  const n=l.find(x=>x[1]>now)||[l[0][0],l[0][1]+1440],m=n[1]-now;
+  $("nx").textContent=`الصلاة القادمة: ${n[0]} · باقي ${Math.floor(m/60)} سا ${m%60} د`;
+}
+setInterval(nextPrayer,30000);nextPrayer();
+{const day=Math.floor((Date.now()+36e5)/864e5),a=all[day%all.length].split("|"),h=document.querySelectorAll("#hd details");
+const t=h[day%h.length];
+$("daily").innerHTML=`<div class="set"><small>ذكر اليوم</small><p style="line-height:2">${a[0]}</p><small>${a[2]}</small></div><details class="set"><summary>حديث اليوم: ${t.querySelector("summary").textContent.replace(/^[^:]*: /,"")}</summary><p style="line-height:2">${t.querySelector("p").textContent}</p></details>`;}
+function imsak(){
+  const rows=[];
+  for(let n=0;n<400&&rows.length<30;n++){
+    const q=Object.fromEntries(hf.formatToParts(hd(n)).map(x=>[x.type,+x.value]));
+    if(q.month!==9){if(rows.length)break;continue}
+    window.dayOff=n;times();
+    const f=t=>{const m=Math.round(t*60);return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+    rows.push(`<div class="time"><span>${q.day} رمضان · ${new Date(Date.now()+n*864e5).toLocaleDateString("ar-DZ",{day:"numeric",month:"short"})}</span><span>الفجر ${f(window.today[0][1])} · المغرب ${f(window.today[4][1])}</span></div>`);
+  }
+  window.dayOff=0;times();$("ims").innerHTML=rows.join("");
+}
+document.querySelector('[data-go="imsak"]').addEventListener("click",imsak);
+function remUi(){$("rem").textContent=rem?"مفعّل":"متوقف";$("rem").setAttribute("aria-pressed",!!rem)}
+$("rem").onclick=async()=>{if(!LN)return toast("التذكير يخدم في تطبيق الأندرويد.");if(!rem&&(await LN.requestPermissions()).display!=="granted")return toast("اسمح بالإشعارات.");rem=rem?0:1;save("noor-rem",rem);remUi();plan()};remUi();
+async function picture(k){
+  const [t,,r]=k.split("|"),c=document.createElement("canvas"),g=c.getContext("2d");c.width=1080;c.height=1350;
+  await document.fonts.ready;
+  g.fillStyle="#0e4a43";g.fillRect(0,0,1080,1350);g.strokeStyle="#d3ab55";g.lineWidth=6;g.strokeRect(40,40,1000,1270);g.strokeRect(58,58,964,1234);
+  g.direction="rtl";g.textAlign="center";g.fillStyle="#f6efd9";
+  let size=60,lines;
+  do{g.font=`${size}px Tajawal,sans-serif`;lines=[""];t.split(" ").forEach(w=>{const x=(lines.at(-1)+" "+w).trim();if(g.measureText(x).width>880&&lines.at(-1))lines.push(w);else lines[lines.length-1]=x});size-=2}while(lines.length*size*1.9>960&&size>22);
+  const lh=size*1.9;lines.forEach((l,i)=>g.fillText(l,540,640-(lines.length-1)*lh/2+i*lh));
+  g.fillStyle="#d3ab55";g.font="34px Tajawal,sans-serif";g.fillText(r,540,1190);g.fillText("تطبيق نور",540,1250);
+  const url=c.toDataURL("image/png"),P=window.Capacitor?.Plugins;
+  if(P?.Share&&P.Filesystem){try{const {uri}=await P.Filesystem.writeFile({path:"noor.png",data:url.split(",")[1],directory:"CACHE"});await P.Share.share({files:[uri]})}catch(e){}return}
+  const file=new File([await new Promise(ok=>c.toBlob(ok))],"noor.png",{type:"image/png"});
+  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==="AbortError")return}}
+  const o=document.createElement("div");o.className="ov";o.innerHTML=`<img src="${url}" alt="صورة الذكر"><button>إغلاق</button><p>اضغط مطولاً على الصورة لحفظها</p>`;o.querySelector("button").onclick=()=>o.remove();document.body.append(o);
+}
+document.querySelector("main").addEventListener("click",e=>{const b=e.target.closest(".im");if(b)picture(b.dataset.k)});
+
+const names6=["علي أحمد ملا","عصام بخاري","أذان جزائري","علي البراق","محمد رفعت","عبد الباسط عبد الصمد"],listen=new Audio();
+function voiceUi(){$("voices").innerHTML=names6.map((n,i)=>`<button data-v="${i}" aria-pressed="${i===voice}" style="flex:1 0 45%">${n}</button>`).join("")}
+$("voices").onclick=e=>{const b=e.target.closest("button");if(!b)return;voice=+b.dataset.v;save("noor-voice",voice);voiceUi();takbir.pause();listen.src="adhan"+(voice+1)+".mp3";listen.play().catch(()=>bgSay("ملف adhan"+(voice+1)+".mp3 ماشي موجود مع التطبيق."));plan()};
+$("hush").onclick=()=>{listen.pause();takbir.pause()};voiceUi();
+
+function onboard(){
+  const first=!load("noor-onb",0),off=getJ("noor-off",[]);
+  $("o-city").innerHTML=$("city").innerHTML;$("o-city").value=$("city").value;
+  $("o-rem").checked=first||!!rem;$("o-qi").checked=!!load("noor-qiyam",0);$("o-pre").value=pre;
+  [0,2,3,4,5].forEach(i=>$("o-p"+i).checked=!off.includes(i)&&(first||!!bg));
+  $("onb").hidden=false;
+}
+$("o-no").onclick=()=>{save("noor-onb",1);$("onb").hidden=true};
+$("o-ok").onclick=async()=>{
+  const off=[0,2,3,4,5].filter(i=>!$("o-p"+i).checked),qi=$("o-qi").checked?1:0;
+  rem=$("o-rem").checked?1:0;pre=+$("o-pre").value;bg=off.length<5||qi?1:0;
+  save("noor-off",JSON.stringify(off));save("noor-qiyam",qi);save("noor-rem",rem);save("noor-pre",pre);save("noor-bg",bg);save("noor-onb",1);
+  $("city").value=$("o-city").value;$("city").dispatchEvent(new Event("change"));
+  $("onb").hidden=true;bgUi();remUi();qUi();nextPrayer();
+  if(!LN)return toast("تحفظت. التنبيهات تخدم في تطبيق الأندرويد.");
+  if((bg||rem)&&(await LN.requestPermissions()).display!=="granted")return toast("اسمح بالإشعارات من إعدادات الهاتف.");
+  await plan();toast("تفعلت التنبيهات.");
+};
+$("again").onclick=onboard;
+if(!load("noor-onb",0))onboard();
+
+async function testAlarm(kind){
+  if(!LN)return toast("التجربة تخدم في تطبيق الأندرويد.");
+  if((await LN.requestPermissions()).display!=="granted")return toast("اسمح بالإشعارات.");
+  const id=kind?"adhan"+(voice+1):"takbir";
+  await LN.createChannel({id,name:kind?"الأذان "+(voice+1):"تكبير الأذان",importance:5,sound:id+".mp3",vibration:true,visibility:1});
+  await LN.schedule({notifications:[{id:9999,title:"نور",body:"تنبيه تجريبي",channelId:id,schedule:{at:new Date(Date.now()+60000),allowWhileIdle:true}}]});
+  toast("اقفل الهاتف، التنبيه يجيك بعد دقيقة.");
+}
+{const s=$("settings"),mk=(h)=>{const d=document.createElement("div");d.className="set";d.innerHTML=h;s.append(d);return d};
+const tg=(k,t)=>{const d=mk(`${t}<div><button></button></div>`),b=d.querySelector("button"),ui=()=>{const v=load(k,0);b.textContent=v?"مفعّل":"متوقف";b.setAttribute("aria-pressed",!!v)};b.onclick=async()=>{if(!load(k,0)&&LN&&(await LN.requestPermissions()).display!=="granted")return toast("اسمح بالإشعارات.");save(k,load(k,0)?0:1);ui();LN?plan():toast("يخدم في تطبيق الأندرويد.")};ui();return d};
+const kahf=tg("noor-kahf","تذكير سورة الكهف (الجمعة 9 صباحاً)"),fast=tg("noor-fast","تذكير صيام الاثنين والخميس والأيام البيض (الليلة قبل، 8 مساءً)");
+const test=mk('تنبيه تجريبي بعد دقيقة<div><button data-k="0">تكبير</button><button data-k="1">أذان</button></div>');
+test.onclick=e=>{const b=e.target.closest("button");if(b)testAlarm(+b.dataset.k)};
+const of=id=>$(id).closest(".set"),ver=[...s.querySelectorAll(".set")].find(x=>x.textContent.startsWith("الإصدار"));
+const about=mk("تطبيق نور: أذكار ومواقيت صلاة.<br><br><b>الخصوصية:</b> بياناتك تبقى في هاتفك وما عندناش سيرفر. الموقع يستعمل لحساب المواقيت برك. الخطوط تتحمل من Google Fonts.<br><br>المواقيت والتاريخ الهجري تقديرية.");
+[["المظهر",[of("themes"),of("accent"),of("digits"),of("sm")]],["التنبيهات",[of("again"),of("rem"),kahf,fast,test]],["المسبحة",[of("vib")]],["التاريخ الهجري",[of("hm")]],["النسخ الاحتياطي",[of("bk")]],["عن التطبيق",[about,ver]]].forEach(([t,l])=>{const d=document.createElement("details");d.className="grp";d.innerHTML=`<summary>${t}</summary>`;d.append(...l);s.append(d)});}
+{const g=document.querySelector("#home .grid"),I={adhkar:'M12 6c-2-2-5-2-9-1v13c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1zm0 0v13',nawawi:'M6 3h12v18H6zM9 8h6M9 12h6M9 16h4',names:'M12 2l3 4h5v5l3 1-3 3v5h-5l-3 3-3-3H4v-5l-3-3 3-1V6h5z',kahf:'M2 20L9 7l4 6 3-4 6 11zM9 20a3 4 0 016 0',athan:'M4 21v-8c0-4 4-5 8-9 4 4 8 5 8 9v8zM10 21v-4a2 2 0 014 0v4',qibla:'M12 2a10 10 0 100 20 10 10 0 000-20zm4 6l-2 6-6 2 2-6z',track:'M4 4h16v16H4zM8 12l3 3 5-6',imsak:'M19 15A8 8 0 019 5a8 8 0 1010 10zM17 3v4M15 5h4',tasbih:'M12 3v0M17 5v0M19 10v0M17 15v0M12 17v0M7 15v0M5 10v0M7 5v0M12 17v5',qada:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',zakat:'M5 7a7 3 0 1014 0 7 3 0 10-14 0v10c0 4 14 4 14 0V7M5 12c0 4 14 4 14 0'};
+[["الأذكار والقرآن",["adhkar","kahf","nawawi","names","tasbih"]],["الصلاة والصيام",["athan","qibla","track","imsak","qada"]],["أدوات",["zakat"]]].forEach(([t,l])=>{const h=document.createElement("h2");h.className="cat";h.textContent=t;g.append(h);l.forEach(k=>{const c=g.querySelector(`[data-go="${k}"]`);c.querySelector(".star").innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>`;g.append(c)})})}
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
+</body>
+</html>
