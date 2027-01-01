@@ -17,7 +17,7 @@ jobs:
           cp *.mp3 app/www/ 2>/dev/null || true
           cd app
           npm init -y
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/local-notifications@7 @capacitor/share@7 @capacitor/filesystem@7
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/local-notifications@7 @capacitor/share@7 @capacitor/filesystem@7 @capacitor/haptics@7
           npx cap init Noor com.noor.adhkar --web-dir www
           npx cap add android
           if [ -f ../takbir.mp3 ]; then
