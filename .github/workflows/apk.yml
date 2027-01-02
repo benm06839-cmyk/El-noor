@@ -19,6 +19,19 @@ jobs:
           npm init -y
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/local-notifications@7 @capacitor/share@7 @capacitor/filesystem@7 @capacitor/haptics@7 @capacitor/app@7 @capacitor/geolocation@7 @capacitor/preferences@7
           npx cap init Noor com.noor.adhkar --web-dir www
+          python3 - <<'PY'
+          import re,glob
+          f=glob.glob('node_modules/@capacitor/local-notifications/android/src/main/java/**/LocalNotificationManager.java',recursive=True)[0]
+          s=open(f).read()
+          m=re.search(r'void setExactIfPossible\(([^)]*)\)\s*\{',s)
+          if m:
+              n=[x.split()[-1] for x in m.group(1).split(',')]
+              add=f' try {{ {n[0]}.setAlarmClock(new android.app.AlarmManager.AlarmClockInfo({n[-2]}, {n[-1]}), {n[-1]}); return; }} catch (Exception e) {{ }} '
+              open(f,'w').write(s[:m.end()]+add+s[m.end():])
+              print('alarm clock patch applied')
+          else:
+              print('::error::alarm patch not applied')
+          PY
           npx cap add android
           if [ -f ../takbir.mp3 ]; then
             sudo apt-get update && sudo apt-get install -y ffmpeg
